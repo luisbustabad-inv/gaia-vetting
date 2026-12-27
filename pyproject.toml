@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gaia-vetting"
+version = "1.0.0"
+description = "Offline cross-survey anti-artifact toolkit and read-only forensic catalog auditor for Gaia DR3/DR4, ZTF DR, and WISE/NEOWISE-R (22 empirical traps)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Luis Bustabad Alonso" },
+]
+keywords = [
+  "astronomy",
+  "astrophysics",
+  "gaia-dr3",
+  "gaia-dr4",
+  "ztf",
+  "wise",
+  "neowise",
+  "variable-stars",
+  "black-holes",
+  "exoplanets",
+  "microlensing",
+  "open-data",
+  "reproducible-science",
+]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.1",
+  "astropy>=6.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+vetting-audit = "gaia_vetting.cli:main"
+gaia-vet = "gaia_vetting.cli:main"
+
+[project.urls]
+Repository = "https://github.com/luisbustabad-inv/gaia-vetting"
+Issues = "https://github.com/luisbustabad-inv/gaia-vetting/issues"
+Catalogs = "https://github.com/luisbustabad-inv/gaia-open-vetting-catalogs"
+ORCID = "https://orcid.org/0009-0007-7015-0353"
+
+[tool.setuptools]
+packages = ["gaia_vetting"]
