@@ -21,10 +21,19 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install dependencies
+      - name: Install build and test dependencies
         run: |
-          python -m pip install --upgrade pip
+          python -m pip install --upgrade pip build
           pip install pytest numpy scipy pandas astropy
+
+      - name: Build wheel and install offline
+        run: |
+          python -m build --wheel --no-isolation
+          pip install --no-deps --force-reinstall dist/gaia_vetting-*.whl
 
       - name: Run offline unit tests
         run: pytest -q
+
+      - name: Smoke-test installed wheel outside source tree
+        run: |
+          python -c "import os, tempfile, subprocess, sys; d = tempfile.mkdtemp(); subprocess.check_call([sys.executable, '-c', 'import gaia_vetting as gv, inspect; p = inspect.getfile(gv); assert \"site-packages\" in p, p; assert len(gv.TRAPS_REGISTRY) == 22; print(\"WHEEL_OK\", gv.__version__, p)'], cwd=d)"

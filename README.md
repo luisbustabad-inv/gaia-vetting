@@ -1,14 +1,18 @@
-# `gaia-vetting` (`v1.0.0`)
+# `gaia-vetting` (`v1.1.0`)
 
-Offline, reproducible, zero-telemetry Python toolkit and read-only forensic catalog auditor packaging **22 empirically quantified cross-survey traps** uncovered across **173,887 unique audited stars** in **Gaia DR3**, **Gaia DR4**, **ZTF DR**, **DESI DR1**, **Legacy Survey**, **WISE / unWISE / NEOWISE-R**, and **AAVSO VSX** ([`gaia-open-vetting-catalogs`](https://github.com/luisbustabad-inv/gaia-open-vetting-catalogs)).
+Offline, reproducible, zero-telemetry Python toolkit and read-only forensic catalog auditor packaging **22 empirically quantified cross-survey traps** uncovered across **173,887 distinct Gaia `source_id`s** (**174,996** primary star-catalog participations) in **Gaia DR3**, **Gaia DR4**, **ZTF DR**, **DESI DR1**, **Legacy Survey**, **WISE / unWISE / NEOWISE-R**, and **AAVSO VSX** ([`gaia-open-vetting-catalogs`](https://github.com/luisbustabad-inv/gaia-open-vetting-catalogs)).
 
 **Author:** Luis Bustabad Alonso ([ORCID: 0009-0007-7015-0353](https://orcid.org/0009-0007-7015-0353)) · **License:** MIT
 
 ## Installation
 
+Until the first PyPI release is published, install directly from the pinned GitHub tag:
+
 ```bash
-pip install gaia-vetting
+pip install "gaia-vetting @ git+https://github.com/luisbustabad-inv/gaia-vetting.git@v1.1.0"
 ```
+
+*(Once published to PyPI via GitHub Release, `pip install gaia-vetting` will also be available.)*
 
 For local development:
 
@@ -23,7 +27,7 @@ pytest -q
 
 | Module | Traps Covered | Key Functions |
 |---|---|---|
-| `gaia_vetting.ids_and_io` | #8, #10, #11, #13, #20 | `validate_gaia_source_ids`, `parse_nullable_int64_str`, `read_astro_csv`, `classify_vsx_provenance`, `repair_utf8_mojibake`, `dumps_strict_json` |
+| `gaia_vetting.ids_and_io` | #7, #8, #10, #11, #13, #20 | `validate_gaia_source_ids`, `parse_nullable_int64_str`, `read_astro_csv`, `CANONICAL_ID_COLS`, `classify_vsx_provenance`, `repair_utf8_mojibake`, `dumps_strict_json` |
 | `gaia_vetting.timescales` | #19, #21, #22 | `propagate_ra_dec`, `angular_sep_arcsec`, `hmjd_utc_to_bjd_tdb`, `mjd_utc_to_bjd_tdb`, `gaia_tcb_offset_to_bjd_tdb`, `gaia_microlens_t0_par_to_bjd_tdb` |
 | `gaia_vetting.astrometry` | #5, #9, #10, #22 | `is_self_match_neighbor`, `classify_bright_halo_contamination`, `is_comoving_sirius_like_binary`, `proper_motion_chi2_2d`, `is_shifted_wise_w3_centroid`, `evaluate_microlens_posterior_hygiene` |
 | `gaia_vetting.ztf` | #1–#4, #6, #12, #14, #15, #17, #18 | `align_ztf_per_oid`, `bright_side_floored_errors`, `compute_trimmed_chi2_red`, `is_lunar_or_diurnal_alias`, `vet_bls_candidate`, `phipson_smyth_mc_pvalue`, `compute_sparse_dip_permutation_pvalue` |
@@ -46,6 +50,8 @@ vetting-audit check-csv path/to/catalog.csv
 vetting-audit audit path/to/catalog_dir --strict
 vetting-audit audit path/to/monorepo --all --exclude c022
 ```
+
+> **Normal vs. `--strict` audit mode:** Published catalogs may legitimately carry informational warnings such as `SUSPECTED_1ULP_ERROR` on raw upstream Gaia DR4 `1-ULP` uncertainty columns (preserved faithfully for auditability). In `--strict` mode, every warning is promoted into `errors` (prefixed `STRICT_`) and cleared from `warnings` so counts are never double-counted; the number promoted is recorded in `strict_promoted_warnings` (`total_strict_promoted_warnings` in `--all` JSON output). Release Markdown files under `zenodo_release/*.md` are checked against both the catalog tree and `zenodo_release/MANIFEST_SHA256.txt` so clean Git clones without local `.zip` archives still validate cleanly.
 
 ## Python Quickstart
 
@@ -83,4 +89,4 @@ All 22 validated open-data catalogs (`c001`–`c022`) and the full illustrated t
 
 ## Resumen en Español
 
-`gaia-vetting` (`v1.0.0`) es la librería Python independiente (licencia **MIT**, **100 % offline**, **sin telemetría**) que reúne las **22 trampas sistemáticas** detectadas en **Gaia DR3/DR4**, **ZTF DR**, **WISE/NEOWISE-R**, **Legacy Survey** y **AAVSO VSX** junto con el auto-auditor de solo lectura **`vetting-audit`** (`traps`, `check-csv`, `audit`). Los 22 catálogos empíricos que respaldan estas reglas viven en [`gaia-open-vetting-catalogs`](https://github.com/luisbustabad-inv/gaia-open-vetting-catalogs).
+`gaia-vetting` (`v1.1.0`) es la librería Python independiente (licencia **MIT**, **100 % offline**, **sin telemetría**) que reúne las **22 trampas sistemáticas** detectadas en **Gaia DR3/DR4**, **ZTF DR**, **WISE/NEOWISE-R**, **Legacy Survey** y **AAVSO VSX** junto con el auto-auditor de solo lectura **`vetting-audit`** (`traps`, `check-csv`, `audit`). Los 22 catálogos empíricos que respaldan estas reglas viven en [`gaia-open-vetting-catalogs`](https://github.com/luisbustabad-inv/gaia-open-vetting-catalogs).
