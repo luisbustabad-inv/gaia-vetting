@@ -23,7 +23,7 @@ jobs:
 
       - name: Install build and test dependencies
         run: |
-          python -m pip install --upgrade pip build
+          python -m pip install --upgrade pip build "setuptools>=68" wheel
           pip install pytest numpy scipy pandas astropy
 
       - name: Build wheel and install offline
