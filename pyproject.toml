@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gaia-vetting"
-version = "1.1.0"
-description = "Offline cross-survey anti-artifact toolkit and read-only forensic catalog auditor for Gaia DR3/DR4, ZTF DR, and WISE/NEOWISE-R (22 empirical traps)"
+version = "1.2.0"
+description = "Offline cross-survey anti-artifact toolkit and read-only forensic catalog auditor for Gaia DR3/DR4, ZTF DR, and WISE/NEOWISE-R (25 empirical traps)"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"

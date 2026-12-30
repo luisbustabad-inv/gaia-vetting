@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "gaia-vetting: Offline Cross-Survey Anti-Artifact Toolkit and Forensic Catalog Auditor"
-version: "1.1.0"
+version: "1.2.0"
 message: "If you use gaia-vetting in your research or catalog vetting pipeline, please cite this software."
 authors:
   - family-names: "Bustabad Alonso"
