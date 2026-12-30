@@ -36,4 +36,4 @@ jobs:
 
       - name: Smoke-test installed wheel outside source tree
         run: |
-          python -c "import os, tempfile, subprocess, sys; d = tempfile.mkdtemp(); subprocess.check_call([sys.executable, '-c', 'import gaia_vetting as gv, inspect; p = inspect.getfile(gv); assert \"site-packages\" in p, p; assert len(gv.TRAPS_REGISTRY) == 22; print(\"WHEEL_OK\", gv.__version__, p)'], cwd=d)"
+          python -c "import os, tempfile, subprocess, sys; d = tempfile.mkdtemp(); subprocess.check_call([sys.executable, '-c', 'import gaia_vetting as gv, inspect; p = inspect.getfile(gv); assert \"site-packages\" in p, p; assert len(gv.TRAPS_REGISTRY) == 25; print(\"WHEEL_OK\", gv.__version__, p)'], cwd=d)"
